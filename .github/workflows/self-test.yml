@@ -3,6 +3,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Monthly: catch a new agentest-ai release that changes CLI output or verdicts.
+    - cron: "17 6 1 * *"
 permissions:
   contents: read
 jobs:
@@ -28,3 +31,16 @@ jobs:
           otlp: examples/buggy.otlp.jsonl
       - name: The gate fails the step on fail verdicts
         run: test "${{ steps.agentest.outputs.exit-code }}" = "1"
+  clean-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: agentest
+        uses: ./
+        with:
+          otlp: examples/clean.otlp.jsonl
+      - name: The clean example trace has no fail verdicts
+        run: |
+          test "${{ steps.agentest.outputs.exit-code }}" = "0"
+          test "${{ steps.agentest.outputs.failed }}" = "0"
+

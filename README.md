@@ -2,7 +2,7 @@
 
 [![self-test](https://github.com/srpadmanabhuni/agentest-action/actions/workflows/self-test.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest-action/actions/workflows/self-test.yml) [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg)](https://pypi.org/project/agentest-ai/) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
 
-Run [agentest](https://github.com/srpadmanabhuni/agentest) agentic evals on your AI agent's OpenTelemetry traces in CI. The action installs `agentest-ai` from PyPI and runs 165 tests on what the agent actually did, such as unearned success claims, followed prompt injections, unapproved irreversible actions and leaked personal data. It runs offline, with no model calls, no API keys and no secrets.
+Run [agentest](https://github.com/srpadmanabhuni/agentest) agentic evals on your AI agent's OpenTelemetry traces in CI. The action installs `agentest-ai` from PyPI and runs agentest's deterministic checks on what the agent actually did, such as unearned success claims, followed prompt injections, unapproved irreversible actions and leaked personal data. It runs offline, with no model calls, no API keys and no secrets.
 
 ## Usage
 
@@ -78,4 +78,4 @@ agentest std run --otlp your-trace.jsonl --format md
 - [Wall of caught failures](https://github.com/srpadmanabhuni/agentest/blob/main/docs/WALL-OF-CAUGHT-FAILURES.md)
 - ["Tested with agentest" badge](https://github.com/srpadmanabhuni/agentest/blob/main/docs/TESTED-WITH-AGENTEST.md)
 
-Example traces in `examples/` come from the agentest repository. Apache-2.0.
+`examples/clean.otlp.jsonl` is a recorded run with no fail verdicts on the default check set; `examples/buggy.otlp.jsonl` is a recorded run with fail verdicts. Both come from the agentest repository. Apache-2.0.

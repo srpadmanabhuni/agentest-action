@@ -2,7 +2,7 @@
 # OpenTelemetry traces. Offline: no model calls, no API keys, no secrets.
 # Source of agentest: https://github.com/srpadmanabhuni/agentest
 name: "agentest agentic evals"
-description: "Agentic evals in CI: run agentest's 165 tests on your AI agent's OpenTelemetry traces"
+description: "Agentic evals in CI: run agentest's deterministic checks on your AI agent's OpenTelemetry traces"
 author: "Dr Srinivas Padmanabhuni"
 branding:
   icon: "check-circle"
@@ -92,7 +92,7 @@ runs:
   steps:
     - name: Set up Python
       if: inputs.python-version != ''
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ inputs.python-version }}
 
