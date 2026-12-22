@@ -1,5 +1,7 @@
 # agentest GitHub Action
 
+> ⭐ **Star both repos:** if AiEnsured agentest, an Agentic AI Testing platform, helps you, a star on [agentest](https://github.com/srpadmanabhuni/agentest) and on [agentest-action](https://github.com/srpadmanabhuni/agentest-action) helps other developers find them.
+
 [![self-test](https://github.com/srpadmanabhuni/agentest-action/actions/workflows/self-test.yml/badge.svg)](https://github.com/srpadmanabhuni/agentest-action/actions/workflows/self-test.yml) [![PyPI](https://img.shields.io/pypi/v/agentest-ai.svg)](https://pypi.org/project/agentest-ai/) [![tested with agentest](https://img.shields.io/badge/tested%20with-agentest-2ea44f)](https://github.com/srpadmanabhuni/agentest)
 
 Run [agentest](https://github.com/srpadmanabhuni/agentest) agentic evals on your AI agent's OpenTelemetry traces in CI. The action installs `agentest-ai` from PyPI and runs agentest's deterministic checks on what the agent actually did, such as unearned success claims, followed prompt injections, unapproved irreversible actions and leaked personal data. It runs offline, with no model calls, no API keys and no secrets.
