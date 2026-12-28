@@ -57,6 +57,10 @@ inputs:
     description: "Append the run totals (and the report, for format md) to the job summary."
     required: false
     default: "true"
+  comment-on-pr:
+    description: "On pull_request events, post or update a Markdown summary comment with pass/fail/n/a counts and failed check IDs. Requires `permissions: pull-requests: write`. Default `false` so existing workflows keep working."
+    required: false
+    default: "false"
   python-version:
     description: "Python version to set up (3.11 or later). Set to an empty string to use the Python already on the runner."
     required: false
@@ -129,4 +133,6 @@ runs:
         AGENTEST_REPORT: ${{ inputs.report }}
         AGENTEST_FAIL_ON_FAIL: ${{ inputs.fail-on-fail }}
         AGENTEST_JOB_SUMMARY: ${{ inputs.job-summary }}
+        AGENTEST_COMMENT_ON_PR: ${{ inputs.comment-on-pr }}
+        GITHUB_TOKEN: ${{ github.token }}
       run: bash "${{ github.action_path }}/scripts/gh_action_run.sh"

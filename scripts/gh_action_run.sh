@@ -48,6 +48,13 @@ if [ "$fail_on_fail" = "true" ]; then
   args+=(--strict)
 fi
 
+comment_on_pr="${AGENTEST_COMMENT_ON_PR:-false}"
+verdicts_json=""
+if [ "$comment_on_pr" = "true" ]; then
+  verdicts_json="$(mktemp)"
+  args+=(--json "$verdicts_json")
+fi
+
 log="$(mktemp)"
 echo "+ agentest ${args[*]}"
 agentest "${args[@]}" 2>&1 | tee "$log"
@@ -78,5 +85,29 @@ if [ "${AGENTEST_JOB_SUMMARY:-true}" = "true" ] && [ -n "${GITHUB_STEP_SUMMARY:-
   } >> "$GITHUB_STEP_SUMMARY"
 fi
 
+if [ "$comment_on_pr" = "true" ]; then
+  script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  python_bin=""
+  if command -v python >/dev/null 2>&1; then
+    python_bin=python
+  elif command -v python3 >/dev/null 2>&1; then
+    python_bin=python3
+  fi
+  if [ -z "$python_bin" ]; then
+    echo "::warning::agentest action: comment-on-pr is enabled but Python was not found, so no pull request comment was posted. The agentest verdict is unchanged."
+  elif ! "$python_bin" "$script_dir/pr_comment.py" \
+      --passed "${passed:-0}" \
+      --failed "${failed:-0}" \
+      --not-applicable "${na:-0}" \
+      --exit-code "$code" \
+      --verdicts "${verdicts_json}" \
+      --log "$log" \
+      --report "$report" \
+      --format "$fmt"; then
+    echo "::warning::agentest action: could not post the pull request comment. The agentest verdict is unchanged."
+  fi
+fi
+
 rm -f "$log"
+[ -z "$verdicts_json" ] || rm -f "$verdicts_json"
 exit "$code"
