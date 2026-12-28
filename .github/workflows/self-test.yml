@@ -9,6 +9,21 @@ on:
 permissions:
   contents: read
 jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install agentest-ai
+        run: python -m pip install --disable-pip-version-check agentest-ai
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: ShellCheck
+        run: |
+          python -m pip install --disable-pip-version-check shellcheck-py
+          shellcheck -S error scripts/gh_action_run.sh
   report-only:
     runs-on: ubuntu-latest
     steps:
@@ -43,4 +58,17 @@ jobs:
         run: |
           test "${{ steps.agentest.outputs.exit-code }}" = "0"
           test "${{ steps.agentest.outputs.failed }}" = "0"
+  pr-comment:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          otlp: examples/buggy.otlp.jsonl
+          fail-on-fail: "false"
+          comment-on-pr: "true"
 

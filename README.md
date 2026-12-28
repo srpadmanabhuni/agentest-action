@@ -23,6 +23,25 @@ jobs:
 
 The step fails when any check returns `fail`, and the run totals and the Markdown report go to the job summary. To report without failing the build, set `fail-on-fail: "false"`.
 
+To post the same totals on the pull request, set `comment-on-pr: "true"` and grant `pull-requests: write`. The action updates one comment marked `<!-- agentest-pr-comment -->` on later runs. Leave `comment-on-pr` at the default `false` if the workflow does not grant that permission.
+
+```yaml
+name: agent evals
+on: [pull_request]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  agentest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: srpadmanabhuni/agentest-action@v1
+        with:
+          otlp: traces/*.otlp.jsonl
+          comment-on-pr: "true"
+```
+
 ## Inputs
 
 | Input | Default | What it does |
@@ -38,6 +57,7 @@ The step fails when any check returns `fail`, and the run totals and the Markdow
 | `report` | | Report path (default `agentest-report.<ext>`) |
 | `fail-on-fail` | `true` | Fail the step on any fail verdict |
 | `job-summary` | `true` | Write totals (and the md report) to the job summary |
+| `comment-on-pr` | `false` | On pull requests, post or update a summary comment (`pull-requests: write`) |
 | `python-version` | `3.12` | Python to set up (3.11 or later); empty uses the runner's Python |
 | `version` | | `agentest-ai` version from PyPI, for example `3.5.2`; empty means latest |
 | `install` | | Advanced: any pip requirement instead of the PyPI release |
